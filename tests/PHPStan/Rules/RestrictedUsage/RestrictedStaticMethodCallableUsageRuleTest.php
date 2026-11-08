@@ -3,7 +3,6 @@
 namespace PHPStan\Rules\RestrictedUsage;
 
 use PHPStan\Rules\Rule as TRule;
-use PHPStan\Rules\RuleLevelHelper;
 use PHPStan\Testing\RuleTestCase;
 use PHPUnit\Framework\Attributes\RequiresPhp;
 
@@ -19,16 +18,6 @@ class RestrictedStaticMethodCallableUsageRuleTest extends RuleTestCase
 		return new RestrictedStaticMethodCallableUsageRule(
 			self::getContainer()->getExtensionsCollection(RestrictedMethodUsageExtension::class),
 			$reflectionProvider,
-			new RuleLevelHelper(
-				$reflectionProvider,
-				checkNullables: true,
-				checkThisOnly: false,
-				checkUnionTypes: true,
-				checkExplicitMixed: true,
-				checkImplicitMixed: true,
-				checkBenevolentUnionTypes: false,
-				discoveringSymbolsTip: true,
-			),
 		);
 	}
 
@@ -51,6 +40,41 @@ class RestrictedStaticMethodCallableUsageRuleTest extends RuleTestCase
 			[
 				'Call to static method doBar() of internal class Bug12951Polyfill\NumberFormatter from outside its root namespace Bug12951Polyfill.',
 				10,
+			],
+		]);
+	}
+
+	#[RequiresPhp('>= 8.1.0')]
+	public function testBug15681(): void
+	{
+		$this->analyse([__DIR__ . '/data/bug-15681-static-method-callable.php'], [
+			[
+				'Cannot call doFoo',
+				30,
+			],
+			[
+				'Cannot call doFoo',
+				32,
+			],
+			[
+				'Cannot call doFoo',
+				33,
+			],
+			[
+				'Cannot call doFoo',
+				43,
+			],
+			[
+				'Cannot call doFoo',
+				45,
+			],
+			[
+				'Cannot call doFoo',
+				47,
+			],
+			[
+				'Cannot call doFoo',
+				53,
 			],
 		]);
 	}

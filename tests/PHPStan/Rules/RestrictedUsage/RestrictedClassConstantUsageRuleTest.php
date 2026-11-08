@@ -3,7 +3,6 @@
 namespace PHPStan\Rules\RestrictedUsage;
 
 use PHPStan\Rules\Rule;
-use PHPStan\Rules\RuleLevelHelper;
 use PHPStan\Testing\RuleTestCase;
 
 /**
@@ -18,16 +17,6 @@ class RestrictedClassConstantUsageRuleTest extends RuleTestCase
 		return new RestrictedClassConstantUsageRule(
 			self::getContainer()->getExtensionsCollection(RestrictedClassConstantUsageExtension::class),
 			$reflectionProvider,
-			new RuleLevelHelper(
-				$reflectionProvider,
-				checkNullables: true,
-				checkThisOnly: false,
-				checkUnionTypes: true,
-				checkExplicitMixed: true,
-				checkImplicitMixed: true,
-				checkBenevolentUnionTypes: false,
-				discoveringSymbolsTip: true,
-			),
 		);
 	}
 
@@ -37,6 +26,40 @@ class RestrictedClassConstantUsageRuleTest extends RuleTestCase
 			[
 				'Cannot access FOO',
 				17,
+			],
+		]);
+	}
+
+	public function testBug15681(): void
+	{
+		$this->analyse([__DIR__ . '/data/bug-15681-class-constant.php'], [
+			[
+				'Cannot access FOO',
+				24,
+			],
+			[
+				'Cannot access FOO',
+				26,
+			],
+			[
+				'Cannot access FOO',
+				27,
+			],
+			[
+				'Cannot access FOO',
+				39,
+			],
+			[
+				'Cannot access FOO',
+				41,
+			],
+			[
+				'Cannot access FOO',
+				43,
+			],
+			[
+				'Cannot access FOO',
+				49,
 			],
 		]);
 	}

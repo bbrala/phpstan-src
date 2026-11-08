@@ -13,9 +13,6 @@ use PHPStan\Node\StaticMethodCallableNode;
 use PHPStan\Reflection\ReflectionProvider;
 use PHPStan\Rules\Rule;
 use PHPStan\Rules\RuleErrorBuilder;
-use PHPStan\Rules\RuleLevelHelper;
-use PHPStan\Type\ErrorType;
-use PHPStan\Type\Type;
 
 /**
  * @implements Rule<StaticMethodCallableNode>
@@ -31,7 +28,6 @@ final class RestrictedStaticMethodCallableUsageRule implements Rule
 		#[AutowiredExtensions(of: RestrictedMethodUsageExtension::class)]
 		private ExtensionsCollection $extensions,
 		private ReflectionProvider $reflectionProvider,
-		private RuleLevelHelper $ruleLevelHelper,
 	)
 	{
 	}
@@ -61,18 +57,7 @@ final class RestrictedStaticMethodCallableUsageRule implements Rule
 		if ($node->getClass() instanceof Name) {
 			$referencedClasses[] = $scope->resolveName($node->getClass());
 		} else {
-			$classTypeResult = $this->ruleLevelHelper->findTypeToCheck(
-				$scope,
-				$node->getClass(),
-				'', // We don't care about the error message
-				static fn (Type $type): bool => $type->canCallMethods()->yes() && $type->hasMethod($methodName)->yes(),
-			);
-
-			if ($classTypeResult->getType() instanceof ErrorType) {
-				return [];
-			}
-
-			$referencedClasses = $classTypeResult->getReferencedClasses();
+			$referencedClasses = RestrictedUsageObjectClassNames::getFromClassExpression($scope->getType($node->getClass()));
 		}
 
 		$errors = [];

@@ -3,7 +3,6 @@
 namespace PHPStan\Rules\RestrictedUsage;
 
 use PHPStan\Rules\Rule as TRule;
-use PHPStan\Rules\RuleLevelHelper;
 use PHPStan\Testing\RuleTestCase;
 
 /**
@@ -18,16 +17,6 @@ class RestrictedStaticPropertyUsageRuleTest extends RuleTestCase
 		return new RestrictedStaticPropertyUsageRule(
 			self::getContainer()->getExtensionsCollection(RestrictedPropertyUsageExtension::class),
 			$reflectionProvider,
-			new RuleLevelHelper(
-				$reflectionProvider,
-				checkNullables: true,
-				checkThisOnly: false,
-				checkUnionTypes: true,
-				checkExplicitMixed: true,
-				checkImplicitMixed: true,
-				checkBenevolentUnionTypes: false,
-				discoveringSymbolsTip: true,
-			),
 		);
 	}
 
@@ -48,6 +37,40 @@ class RestrictedStaticPropertyUsageRuleTest extends RuleTestCase
 			[
 				'Access to static property $prop of internal class Bug12951Polyfill\NumberFormatter from outside its root namespace Bug12951Polyfill.',
 				7,
+			],
+		]);
+	}
+
+	public function testBug15681(): void
+	{
+		$this->analyse([__DIR__ . '/data/bug-15681-static-property.php'], [
+			[
+				'Cannot access $foo',
+				24,
+			],
+			[
+				'Cannot access $foo',
+				26,
+			],
+			[
+				'Cannot access $foo',
+				27,
+			],
+			[
+				'Cannot access $foo',
+				37,
+			],
+			[
+				'Cannot access $foo',
+				39,
+			],
+			[
+				'Cannot access $foo',
+				41,
+			],
+			[
+				'Cannot access $foo',
+				47,
 			],
 		]);
 	}
