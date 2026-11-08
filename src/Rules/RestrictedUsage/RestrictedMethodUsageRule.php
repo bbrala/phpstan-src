@@ -12,7 +12,6 @@ use PHPStan\DependencyInjection\ExtensionsCollection;
 use PHPStan\Reflection\ReflectionProvider;
 use PHPStan\Rules\Rule;
 use PHPStan\Rules\RuleErrorBuilder;
-use PHPStan\Type\TypeCombinator;
 
 /**
  * @implements Rule<MethodCall>
@@ -52,8 +51,7 @@ final class RestrictedMethodUsageRule implements Rule
 		}
 
 		$methodName = $node->name->name;
-		$methodCalledOnType = TypeCombinator::removeNull($scope->getType($node->var));
-		$referencedClasses = $methodCalledOnType->getObjectClassNames();
+		$referencedClasses = RestrictedUsageObjectClassNames::get($scope->getType($node->var));
 
 		$errors = [];
 

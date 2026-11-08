@@ -44,6 +44,26 @@ class RestrictedPropertyUsageRuleTest extends RuleTestCase
 				'Cannot access $foo',
 				32,
 			],
+			[
+				'Cannot access $foo',
+				43,
+			],
+			[
+				'Cannot access $foo',
+				45,
+			],
+			[
+				'Cannot access $foo',
+				46,
+			],
+			[
+				'Cannot access $foo',
+				46,
+			],
+			[
+				'Cannot access $foo',
+				47,
+			],
 		]);
 	}
 

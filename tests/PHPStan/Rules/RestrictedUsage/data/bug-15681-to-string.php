@@ -32,4 +32,26 @@ class Test
 		(string) $stack->getCurrent();
 	}
 
+	/**
+	 * @param Foo|false $orFalse
+	 * @param Foo|int|null $orIntOrNull
+	 * @param Foo|Bar|string $fooBarString
+	 */
+	public function doUnions($orFalse, $orIntOrNull, $fooBarString): void
+	{
+		(string) $orFalse;
+		(string) $orIntOrNull;
+		(string) $fooBarString;
+	}
+
+}
+
+class Bar
+{
+
+	public function __toString(): string
+	{
+		return 'bar';
+	}
+
 }

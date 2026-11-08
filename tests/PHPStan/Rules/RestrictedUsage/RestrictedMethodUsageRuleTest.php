@@ -44,6 +44,30 @@ class RestrictedMethodUsageRuleTest extends RuleTestCase
 				'Cannot call doFoo',
 				38,
 			],
+			[
+				'Cannot call doFoo',
+				50,
+			],
+			[
+				'Cannot call doFoo',
+				52,
+			],
+			[
+				'Cannot call doFoo',
+				53,
+			],
+			[
+				'Cannot call doFoo',
+				53,
+			],
+			[
+				'Cannot call doFoo',
+				54,
+			],
+			[
+				'Cannot call doFoo',
+				55,
+			],
 		]);
 	}
 

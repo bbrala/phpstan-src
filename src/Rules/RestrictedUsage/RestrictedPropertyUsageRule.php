@@ -11,7 +11,6 @@ use PHPStan\DependencyInjection\ExtensionsCollection;
 use PHPStan\Reflection\ReflectionProvider;
 use PHPStan\Rules\Rule;
 use PHPStan\Rules\RuleErrorBuilder;
-use PHPStan\Type\TypeCombinator;
 
 /**
  * @implements Rule<Node\Expr\PropertyFetch>
@@ -51,8 +50,7 @@ final class RestrictedPropertyUsageRule implements Rule
 		}
 
 		$propertyName = $node->name->name;
-		$propertyCalledOnType = TypeCombinator::removeNull($scope->getType($node->var));
-		$referencedClasses = $propertyCalledOnType->getObjectClassNames();
+		$referencedClasses = RestrictedUsageObjectClassNames::get($scope->getType($node->var));
 
 		$errors = [];
 

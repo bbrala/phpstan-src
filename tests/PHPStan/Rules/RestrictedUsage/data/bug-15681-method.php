@@ -39,4 +39,30 @@ class Test
 		$stack->getCurrent()->doBar();
 	}
 
+	/**
+	 * @param Foo|false $orFalse
+	 * @param Foo|int|null $orIntOrNull
+	 * @param Foo|Bar|string $fooBarString
+	 * @param callable|Foo $orCallable
+	 */
+	public function doUnions($orFalse, $orIntOrNull, $fooBarString, ?Foo $nullable, $orCallable): void
+	{
+		$orFalse->doFoo();
+		$orFalse->doBar();
+		$orIntOrNull->doFoo();
+		$fooBarString->doFoo();
+		$nullable?->doFoo();
+		$orCallable->doFoo();
+	}
+
+}
+
+class Bar
+{
+
+	public function doFoo(): void
+	{
+
+	}
+
 }

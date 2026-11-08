@@ -44,6 +44,22 @@ class RestrictedUsageOfDeprecatedStringCastRuleTest extends RuleTestCase
 				'Cannot call __toString',
 				32,
 			],
+			[
+				'Cannot call __toString',
+				42,
+			],
+			[
+				'Cannot call __toString',
+				43,
+			],
+			[
+				'Cannot call __toString',
+				44,
+			],
+			[
+				'Cannot call __toString',
+				44,
+			],
 		]);
 	}
 
