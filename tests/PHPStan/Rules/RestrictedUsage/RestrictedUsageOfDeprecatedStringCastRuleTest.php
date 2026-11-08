@@ -29,6 +29,24 @@ class RestrictedUsageOfDeprecatedStringCastRuleTest extends RuleTestCase
 		]);
 	}
 
+	public function testBug15681(): void
+	{
+		$this->analyse([__DIR__ . '/data/bug-15681-to-string.php'], [
+			[
+				'Cannot call __toString',
+				30,
+			],
+			[
+				'Cannot call __toString',
+				31,
+			],
+			[
+				'Cannot call __toString',
+				32,
+			],
+		]);
+	}
+
 	public static function getAdditionalConfigFiles(): array
 	{
 		return [

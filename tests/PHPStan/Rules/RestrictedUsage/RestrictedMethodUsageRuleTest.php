@@ -29,6 +29,24 @@ class RestrictedMethodUsageRuleTest extends RuleTestCase
 		]);
 	}
 
+	public function testBug15681(): void
+	{
+		$this->analyse([__DIR__ . '/data/bug-15681-method.php'], [
+			[
+				'Cannot call doFoo',
+				35,
+			],
+			[
+				'Cannot call doFoo',
+				37,
+			],
+			[
+				'Cannot call doFoo',
+				38,
+			],
+		]);
+	}
+
 	public static function getAdditionalConfigFiles(): array
 	{
 		return [

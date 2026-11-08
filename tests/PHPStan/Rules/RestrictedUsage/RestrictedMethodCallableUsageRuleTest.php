@@ -31,6 +31,25 @@ class RestrictedMethodCallableUsageRuleTest extends RuleTestCase
 		]);
 	}
 
+	#[RequiresPhp('>= 8.1.0')]
+	public function testBug15681(): void
+	{
+		$this->analyse([__DIR__ . '/data/bug-15681-method-callable.php'], [
+			[
+				'Cannot call doFoo',
+				35,
+			],
+			[
+				'Cannot call doFoo',
+				37,
+			],
+			[
+				'Cannot call doFoo',
+				38,
+			],
+		]);
+	}
+
 	public static function getAdditionalConfigFiles(): array
 	{
 		return [

@@ -29,6 +29,24 @@ class RestrictedPropertyUsageRuleTest extends RuleTestCase
 		]);
 	}
 
+	public function testBug15681(): void
+	{
+		$this->analyse([__DIR__ . '/data/bug-15681-property.php'], [
+			[
+				'Cannot access $foo',
+				29,
+			],
+			[
+				'Cannot access $foo',
+				31,
+			],
+			[
+				'Cannot access $foo',
+				32,
+			],
+		]);
+	}
+
 	public static function getAdditionalConfigFiles(): array
 	{
 		return [
